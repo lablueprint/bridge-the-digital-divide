@@ -34,6 +34,76 @@ export type Database = {
   };
   public: {
     Tables: {
+      devices: {
+        Row: {
+          created_at: string;
+          description: string;
+          id: string;
+          serial_number: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          description: string;
+          id?: string;
+          serial_number: string;
+        };
+        Update: {
+          created_at?: string;
+          description?: string;
+          id?: string;
+          serial_number?: string;
+        };
+        Relationships: [];
+      };
+      repair_tickets: {
+        Row: {
+          created_at: string;
+          device_description: string;
+          device_id: string | null;
+          diagnosis_notes: string | null;
+          id: string;
+          issue: string;
+          profile_id: string;
+          quote_amount: number | null;
+          status: Database["public"]["Enums"]["repair_status"];
+          technician_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          device_description: string;
+          device_id?: string | null;
+          diagnosis_notes?: string | null;
+          id?: string;
+          issue: string;
+          profile_id: string;
+          quote_amount?: number | null;
+          status?: Database["public"]["Enums"]["repair_status"];
+          technician_id?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          device_description?: string;
+          device_id?: string | null;
+          diagnosis_notes?: string | null;
+          id?: string;
+          issue?: string;
+          profile_id?: string;
+          quote_amount?: number | null;
+          status?: Database["public"]["Enums"]["repair_status"];
+          technician_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "repair_tickets_device_id_fkey";
+            columns: ["device_id"];
+            isOneToOne: false;
+            referencedRelation: "devices";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       users: {
         Row: {
           id: string;
@@ -58,7 +128,14 @@ export type Database = {
       [_ in never]: never;
     };
     Enums: {
-      [_ in never]: never;
+      repair_status:
+        | "received"
+        | "quoted"
+        | "approved"
+        | "parts_ordered"
+        | "completed"
+        | "picked_up"
+        | "cancelled";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -188,6 +265,16 @@ export const Constants = {
     Enums: {},
   },
   public: {
-    Enums: {},
+    Enums: {
+      repair_status: [
+        "received",
+        "quoted",
+        "approved",
+        "parts_ordered",
+        "completed",
+        "picked_up",
+        "cancelled",
+      ],
+    },
   },
 } as const;

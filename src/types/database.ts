@@ -34,6 +34,40 @@ export type Database = {
   };
   public: {
     Tables: {
+      profiles: {
+        Row: {
+          created_at: string;
+          email: string | null;
+          first_name: string;
+          id: string;
+          last_name: string;
+          phone: string | null;
+          preferred_language: string;
+          role: Database["public"]["Enums"]["user_role"];
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          email?: string | null;
+          first_name: string;
+          id?: string;
+          last_name: string;
+          phone?: string | null;
+          preferred_language?: string;
+          role?: Database["public"]["Enums"]["user_role"];
+        };
+        Update: {
+          created_at?: string;
+          email?: string | null;
+          first_name?: string;
+          id?: string;
+          last_name?: string;
+          phone?: string | null;
+          preferred_language?: string;
+          role?: Database["public"]["Enums"]["user_role"];
+        };
+        Relationships: [];
+      };
       users: {
         Row: {
           id: string;
@@ -58,7 +92,8 @@ export type Database = {
       [_ in never]: never;
     };
     Enums: {
-      [_ in never]: never;
+      user_role:
+        "student" | "admin" | "instructor" | "volunteer" | "technician";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -188,6 +223,8 @@ export const Constants = {
     Enums: {},
   },
   public: {
-    Enums: {},
+    Enums: {
+      user_role: ["student", "admin", "instructor", "volunteer", "technician"],
+    },
   },
 } as const;

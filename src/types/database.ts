@@ -68,6 +68,22 @@ export type Database = {
         };
         Relationships: [];
       };
+      role_permissions: {
+        Row: {
+          permission: string;
+          role: Database["public"]["Enums"]["user_role"];
+        };
+        ComputedFields: never;
+        Insert: {
+          permission: string;
+          role: Database["public"]["Enums"]["user_role"];
+        };
+        Update: {
+          permission?: string;
+          role?: Database["public"]["Enums"]["user_role"];
+        };
+        Relationships: [];
+      };
       users: {
         Row: {
           id: string;

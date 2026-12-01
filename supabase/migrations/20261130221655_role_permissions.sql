@@ -3,6 +3,7 @@
 create table if not exists public.role_permissions (
   role public.user_role not null,
   permission text not null,
+  allowed boolean not null default false,
   primary key (role, permission)
 );
 alter table public.role_permissions enable row level security;
@@ -33,17 +34,18 @@ for delete
 to anon, authenticated
 using (true);
 -- Sample permissions per role.
-insert into public.role_permissions (role, permission)
+insert into public.role_permissions (role, permission, allowed)
 values
-  ('admin', 'edit_classes'),
-  ('admin', 'manage_users'),
-  ('admin', 'view_reports'),
-  ('instructor', 'edit_classes'),
-  ('instructor', 'view_classes'),
-  ('instructor', 'take_attendance'),
-  ('volunteer', 'view_classes'),
-  ('volunteer', 'take_attendance'),
-  ('technician', 'view_classes'),
-  ('technician', 'manage_equipment'),
-  ('student', 'view_classes'),
-  ('student', 'enroll_in_classes');
+  ('admin', 'edit_classes', true),
+  ('admin', 'manage_users', true),
+  ('admin', 'view_reports', true),
+  ('instructor', 'edit_classes', true),
+  ('instructor', 'view_classes', true),
+  ('instructor', 'take_attendance', true),
+  ('volunteer', 'view_classes', true),
+  ('volunteer', 'take_attendance', true),
+  ('volunteer', 'edit_classes', false),
+  ('technician', 'view_classes', true),
+  ('technician', 'manage_equipment', true),
+  ('student', 'view_classes', true),
+  ('student', 'enroll_in_classes', true);

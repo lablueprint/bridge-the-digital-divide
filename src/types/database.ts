@@ -70,15 +70,18 @@ export type Database = {
       };
       role_permissions: {
         Row: {
+          allowed: boolean;
           permission: string;
           role: Database["public"]["Enums"]["user_role"];
         };
         ComputedFields: never;
         Insert: {
+          allowed?: boolean;
           permission: string;
           role: Database["public"]["Enums"]["user_role"];
         };
         Update: {
+          allowed?: boolean;
           permission?: string;
           role?: Database["public"]["Enums"]["user_role"];
         };

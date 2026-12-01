@@ -34,6 +34,91 @@ export type Database = {
   };
   public: {
     Tables: {
+      classes: {
+        Row: {
+          capacity: number | null;
+          created_at: string | null;
+          date: string | null;
+          day_of_week: number | null;
+          description: string | null;
+          end_time: string;
+          id: string;
+          is_active: boolean | null;
+          language: string;
+          level: string | null;
+          location_id: string;
+          start_time: string;
+          title: string;
+          type: Database["public"]["Enums"]["class_type"];
+        };
+        ComputedFields: never;
+        Insert: {
+          capacity?: number | null;
+          created_at?: string | null;
+          date?: string | null;
+          day_of_week?: number | null;
+          description?: string | null;
+          end_time: string;
+          id?: string;
+          is_active?: boolean | null;
+          language?: string;
+          level?: string | null;
+          location_id: string;
+          start_time: string;
+          title: string;
+          type: Database["public"]["Enums"]["class_type"];
+        };
+        Update: {
+          capacity?: number | null;
+          created_at?: string | null;
+          date?: string | null;
+          day_of_week?: number | null;
+          description?: string | null;
+          end_time?: string;
+          id?: string;
+          is_active?: boolean | null;
+          language?: string;
+          level?: string | null;
+          location_id?: string;
+          start_time?: string;
+          title?: string;
+          type?: Database["public"]["Enums"]["class_type"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "classes_location_id_fkey";
+            columns: ["location_id"];
+            isOneToOne: false;
+            referencedRelation: "locations";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      locations: {
+        Row: {
+          address: string;
+          created_at: string | null;
+          id: string;
+          is_active: boolean | null;
+          name: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          address: string;
+          created_at?: string | null;
+          id?: string;
+          is_active?: boolean | null;
+          name: string;
+        };
+        Update: {
+          address?: string;
+          created_at?: string | null;
+          id?: string;
+          is_active?: boolean | null;
+          name?: string;
+        };
+        Relationships: [];
+      };
       users: {
         Row: {
           id: string;
@@ -58,7 +143,7 @@ export type Database = {
       [_ in never]: never;
     };
     Enums: {
-      [_ in never]: never;
+      class_type: "class" | "workshop";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -188,6 +273,8 @@ export const Constants = {
     Enums: {},
   },
   public: {
-    Enums: {},
+    Enums: {
+      class_type: ["class", "workshop"],
+    },
   },
 } as const;

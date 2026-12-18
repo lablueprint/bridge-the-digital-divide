@@ -2,6 +2,7 @@ import { supabase } from "./supabase";
 import type { Student, NewStudent, StudentUpdate } from "@/types";
 
 export const studentsService = {
+  /** Get the information for a single student */
   async getStudentDetails(studentId: string) {
     const { data, error } = await supabase
       .from("students")
@@ -12,6 +13,7 @@ export const studentsService = {
     return { data: data as Student | null, error };
   },
 
+  /** Create a new student row from a student object */
   async createStudentDetails(student: NewStudent) {
     const { data, error } = await supabase
       .from("students")
@@ -22,6 +24,7 @@ export const studentsService = {
     return { data: data as Student | null, error };
   },
 
+  /** Update a student record */
   async updateStudentDetails(studentId: string, updates: StudentUpdate) {
     const { data, error } = await supabase
       .from("students")
@@ -33,13 +36,14 @@ export const studentsService = {
     return { data: data as Student | null, error };
   },
 
+  /** Get all student records */
   async getAllStudents() {
     const { data, error } = await supabase.from("students").select("*");
 
     return { data: data as Student[] | null, error };
   },
 
-  /** delete a single student */
+  /** Delete a single student */
   async deleteStudent(studentId: string) {
     const { error } = await supabase
       .from("students")

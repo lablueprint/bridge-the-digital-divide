@@ -34,12 +34,77 @@ export type Database = {
   };
   public: {
     Tables: {
+      attendance: {
+        Row: {
+          checked_in_at: string;
+          class_id: string;
+          id: string;
+          student_id: string;
+        };
+        Insert: {
+          checked_in_at?: string;
+          class_id: string;
+          id?: string;
+          student_id: string;
+        };
+        Update: {
+          checked_in_at?: string;
+          class_id?: string;
+          id?: string;
+          student_id?: string;
+        };
+        Relationships: [];
+      };
+      enrollments: {
+        Row: {
+          class_id: string;
+          enrolled_at: string;
+          student_id: string;
+        };
+        Insert: {
+          class_id: string;
+          enrolled_at?: string;
+          student_id: string;
+        };
+        Update: {
+          class_id?: string;
+          enrolled_at?: string;
+          student_id?: string;
+        };
+        Relationships: [];
+      };
+      students: {
+        Row: {
+          created_at: string;
+          is_returning: boolean;
+          level: Database["public"]["Enums"]["student_level"] | null;
+          student_id: string;
+          year_of_birth: number | null;
+          zip_code: string | null;
+        };
+        Insert: {
+          created_at?: string;
+          is_returning?: boolean;
+          level?: Database["public"]["Enums"]["student_level"] | null;
+          student_id: string;
+          year_of_birth?: number | null;
+          zip_code?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          is_returning?: boolean;
+          level?: Database["public"]["Enums"]["student_level"] | null;
+          student_id?: string;
+          year_of_birth?: number | null;
+          zip_code?: string | null;
+        };
+        Relationships: [];
+      };
       users: {
         Row: {
           id: string;
           username: string;
         };
-        ComputedFields: never;
         Insert: {
           id?: string;
           username: string;
@@ -58,7 +123,7 @@ export type Database = {
       [_ in never]: never;
     };
     Enums: {
-      [_ in never]: never;
+      student_level: "beginner" | "intermediate" | "advanced";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -188,6 +253,8 @@ export const Constants = {
     Enums: {},
   },
   public: {
-    Enums: {},
+    Enums: {
+      student_level: ["beginner", "intermediate", "advanced"],
+    },
   },
 } as const;
